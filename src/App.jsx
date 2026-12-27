@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { Button } from './components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './components/ui/card';
 import { Input } from './components/ui/input';
@@ -162,7 +162,7 @@ const MeetingRoulette = () => {
                 </h2>
                 <p className="text-blue-700 mb-4">
                   When you have multiple meetings at the same time, how do you decide which one to attend? 
-                  The pressure of making the "right" choice can be overwhelming.
+                  The pressure of making the &quot;right&quot; choice can be overwhelming.
                 </p>
                 <ul className="text-blue-700 space-y-2">
                   <li className="flex items-center">
@@ -186,7 +186,7 @@ const MeetingRoulette = () => {
                 </h2>
                 <p className="text-green-700">
                   Meeting Roulette takes the stress out of decision-making by randomly selecting which meeting to attend. 
-                  It's fair, unbiased, and surprisingly effective at resolving scheduling conflicts!
+                  It&apos;s fair, unbiased, and surprisingly effective at resolving scheduling conflicts!
                 </p>
               </div>
             </div>
@@ -205,7 +205,7 @@ const MeetingRoulette = () => {
           </CardHeader>
         <CardContent className="flex flex-col lg:flex-row space-y-8 lg:space-y-0 lg:space-x-8">
           <div className="flex-1 flex flex-col items-center">
-            <div className="relative w-80 h-80 mb-6">
+            <div className="relative w-full max-w-80 aspect-square mb-6">
               {/* Wheel Container with Shadow */}
               <div className="absolute inset-0 rounded-full shadow-2xl bg-gradient-to-br from-slate-200 to-slate-300 transform rotate-3"></div>
               
@@ -245,13 +245,18 @@ const MeetingRoulette = () => {
                     
                     return (
                       <g key={meeting.id}>
-                        <path
-                          d={getSegmentPath(startAngle, endAngle)}
+                        <g
                           fill={`url(#gradient-${index})`}
                           stroke="white"
                           strokeWidth="2"
                           filter="url(#glow)"
-                        />
+                        >
+                          {meetings.length === 1 ? (
+                            <circle cx="100" cy="100" r="95" />
+                          ) : (
+                            <path d={getSegmentPath(startAngle, endAngle)} />
+                          )}
+                        </g>
                         <text
                           x={textPos.x}
                           y={textPos.y}
